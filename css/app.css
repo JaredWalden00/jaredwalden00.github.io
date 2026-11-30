@@ -103,6 +103,13 @@ a:hover {
 }
 
 /* ===== NAVBAR ===== */
+#home,
+#experience,
+#projects,
+#background {
+    scroll-margin-top: 5.5rem;
+}
+
 .navbar-glass {
     position: sticky;
     top: 0;
