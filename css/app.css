@@ -449,6 +449,69 @@ a:hover {
     padding-top: 0;
 }
 
+/* ===== BLOG ===== */
+.blog-index {
+    max-width: 64rem;
+}
+
+.blog-nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    color: #d4d4e0;
+}
+
+.blog-nav-link[aria-current="page"] {
+    background: rgba(108, 159, 255, 0.16);
+    border-color: #6c9fff;
+    color: #e9f0ff;
+}
+
+.blog-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    background: #171720;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+}
+
+.blog-card-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.blog-category-link {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.blog-post-link {
+    color: #f1f1f8;
+}
+
+.blog-meta {
+    color: #b0b0c0;
+}
+
+@media (min-width: 768px) {
+    .blog-card:has(.blog-card-image) {
+        grid-template-columns: 30% minmax(0, 1fr);
+    }
+
+    .blog-card-image {
+        height: 100%;
+        min-height: 0;
+        aspect-ratio: auto;
+    }
+}
+
 /* ===== BLOG POST BODY ===== */
 /* Styling for HTML content that BlogService injects as MarkupString.
    All blog posts share this one ruleset so images, captions, and
