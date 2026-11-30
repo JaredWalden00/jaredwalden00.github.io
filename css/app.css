@@ -667,6 +667,101 @@ a:hover {
     }
 }
 
+.smash-ai-article {
+    max-width: 52rem;
+}
+
+.post-body .smash-ai-examples img {
+    max-height: none;
+    width: min(100%, 37rem);
+}
+
+.smash-ai-flow {
+    margin: 2rem 0;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid #3c4d72;
+    border-radius: 16px;
+    background: #171c2e;
+}
+
+.smash-ai-flow figcaption {
+    margin-bottom: 1rem;
+    color: #f1f5ff;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.smash-ai-flow ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.smash-ai-flow li {
+    position: relative;
+    padding: 0.75rem;
+    border: 1px solid #485b85;
+    border-radius: 10px;
+    background: #202943;
+    color: #d9e2f7;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.smash-ai-flow li strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.smash-ai-flow li + li::before {
+    position: absolute;
+    top: 50%;
+    left: -1.5rem;
+    width: 1.5rem;
+    height: 0.65rem;
+    background: #91b6ff;
+    clip-path: polygon(14% 44%, 68% 44%, 68% 12%, 88% 50%, 68% 88%, 68% 56%, 14% 56%);
+    content: "";
+    transform: translateY(-50%);
+}
+
+.smash-ai-feedback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px dashed #667fae;
+    border-radius: 8px;
+    color: #d9e5ff;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.smash-ai-feedback span {
+    color: #9cbcff;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+@media (max-width: 767.98px) {
+    .smash-ai-flow ol {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .smash-ai-flow li + li::before {
+        top: -1.5rem;
+        left: 1rem;
+        height: 1.5rem;
+        clip-path: polygon(47% 15%, 53% 15%, 53% 66%, 72% 66%, 50% 86%, 28% 66%, 47% 66%);
+        transform: none;
+    }
+}
+
 /* ===== FORM VALIDATION ===== */
 .valid.modified:not([type=checkbox]) {
     outline: 1px solid #26b050;

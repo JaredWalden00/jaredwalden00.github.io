@@ -1,0 +1,62 @@
+<div class="smash-ai-article">
+    <p>Before I joined Automized, I mostly used Claude the way I imagine a lot of people start. I’d send it a prompt, get an answer, and move on. Then I tried asking it a question I actually cared about. Can Bayonetta punish this move?</p>
+
+    <p>In <em>Super Smash Bros. Ultimate</em>, frame data tells you how quickly moves start and how long a player is stuck recovering after using one. If someone hits my shield, I want to know whether Bayonetta can hit them before they can act again. It sounded like a good job for AI. The numbers were right there.</p>
+
+    <p>So I made a skill that told Claude how to analyze frame data. It still gave me wrong answers, sometimes with enough confidence that I had to check the numbers myself to figure out what happened. I started thinking about wiring Claude into a Smash website I was building. At that point I was trying a lot of things, and I couldn’t have told you exactly what I wanted the system to do beyond “give me a good answer.”</p>
+
+    <h2>What I learned at Automized</h2>
+
+    <p>At Automized, I saw what agentic coding looked like when the agent had a project it could actually work in. One example was infrastructure as code. If an agent needed to understand how a service was deployed, it could inspect the configuration in the repo. It had something concrete to work from and something I could check when it made a claim about the system.</p>
+
+    <p>I was also interested in how shared context could help engineers and consultants. People can be working on the same project and still have different ideas about why a decision was made. I wanted both groups to be able to ask a question and get back to the same project record.</p>
+
+    <p>I took that idea back to Smash. What would I have to give an agent so that, the next time I asked it a question about Bayonetta, I could see where the answer came from?</p>
+
+    <h2>Building a context layer for Smash</h2>
+
+    <p>I started with transcripts of top players and coaches talking about matchups. Codex helps find the relevant parts of a transcript, keep the timestamps, and decide where an observation belongs. A point about how Bayonetta should approach Link goes in the Bayonetta–Link matchup notes. A point about a habit Link players tend to show might be useful to anyone playing against Link.</p>
+
+    <p>I gave the agent three levels of evidence to work with. Some observations show up repeatedly. Some are plausible but come from one source. Others are questions I still need to test. I wanted the skill to explain how to handle those cases and give the agent room to interpret what the player was saying. A transcript can mention two characters in the same sentence for plenty of reasons.</p>
+
+    <p>The first time it clicked for me was when I asked about Bayonetta versus Olimar. The system surfaced advice from Lima, a top Bayonetta player, and I could see where it came from. I used those notes at a tournament where I beat someone I’d always struggled against and went on to win. That stuck with me because I’d asked a question I actually needed answered, and I had something specific to try when I sat down to play.</p>
+
+    <h2>Getting the matches into the system</h2>
+
+    <p>The notes gave me a way to work with what players <em>said</em> about Smash. I also wanted to work with what happened in the matches themselves. If I’m watching a tournament VOD, I’d like to ask for the moments when a player used a particular move and jump straight to those exchanges.</p>
+
+    <p>I started experimenting with computer vision. I tried using a general-purpose vision model to label individual frames, but its calls about which move was happening were too unreliable for me to use as training data on their own. Then I realized I had access to another source of labels. For matches I play on my Switch, I can capture the video and log the game state at the same time.</p>
+
+    <p>Once I align the footage and the log, I can use the recorded game state to propose labels for clips. Those clips can feed a training run, and I can evaluate the resulting model on recordings kept out of training. Every new session I record gives me more material to work with.</p>
+
+    <figure class="image-block smash-ai-examples">
+        <a href="/blog-content/smash-vision-model-review.png" aria-label="Open the full-size model review image">
+            <img src="/blog-content/smash-vision-model-review.png" width="1080" height="1272" loading="lazy"
+                 alt="Start, middle, and end frames from three Smash clips where the model predicted Run and the game logger recorded Tumble or Hitstun.">
+        </a>
+        <figcaption class="caption">Three clips from my vision experiments. The model predicted “Run” in all three, while the game log recorded “Tumble” or “Hitstun.” In the last clip, the model gave “Run” a score of 0.99. Having the footage and the log side by side lets me go back to the exact moment and see what the model missed.</figcaption>
+    </figure>
+
+    <figure class="smash-ai-flow" aria-labelledby="smash-ai-flow-title">
+        <figcaption id="smash-ai-flow-title">The training and evaluation loop</figcaption>
+        <ol role="list">
+            <li><strong>Record</strong><span>Capture match footage and game logs.</span></li>
+            <li><strong>Align</strong><span>Match the footage to the log.</span></li>
+            <li><strong>Label</strong><span>Use game states to propose clip labels.</span></li>
+            <li><strong>Train and test</strong><span>Evaluate on recordings held out of training.</span></li>
+        </ol>
+        <div class="smash-ai-feedback"><span aria-hidden="true">↶</span> Review disagreements and refine labels for the next run.</div>
+    </figure>
+
+    <p>That’s the AI loop I’m working on. Fighter detection has a benchmark now. Recognizing individual moves in tournament footage is still experimental. The question I care about is how well the model does on an unfamiliar recording, where I only have the video.</p>
+
+    <h2>What I want the ecosystem to become</h2>
+
+    <p>Ramp’s write-up on Laminar gave me a way to think about this. Laminar is the in-house platform Ramp built to run the agents behind its products. What interested me was the decision to own the agent harness, including how agents get access to tools and how the system handles work that takes time. It made me think about which parts of the environment I wanted to control for my own project. <a href="https://engineering.ramp.com/post/building-laminar">Ramp’s Laminar write-up</a> · <a href="https://builders.ramp.com/post/building-laminar/tools">How Laminar handles tools</a></p>
+
+    <p>For me, that means deciding which sources enter the system, how they’re processed, and what evidence an agent should bring back when I ask it a question. Codex is where I build the workflows and where I want to ask those questions. The project’s files hold the transcripts, notes, and links back to the match recordings and logs. I want to be able to revisit the evidence after the conversation is over.</p>
+
+    <p>The question I eventually want to ask is simple. <strong>What am I doing wrong in Smash?</strong> A good answer would take me to three moments where I missed an After Burner Kick and immediately swung again. It could pull up a top player handling a similar situation, then give me one thing to try in my next set. After I play, I’d have new footage to check whether I actually changed what I did.</p>
+
+    <p>That’s what I want from an AI ecosystem of my own. Each time I study a set or play one, I want the next answer to have a little more to work with.</p>
+</div>
